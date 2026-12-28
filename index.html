@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A JOYful Bible Reading Plan · 2027</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./book.svg" type="image/svg+xml">
+</head>
+<body class="dark">
+  <header>
+    <div class="brand">
+      <img src="./book.svg" width="49" height="49" alt="">
+      <div><h1>A JOYful Bible Reading Plan</h1><span>2027 Edition</span></div>
+    </div>
+    <div class="tools">
+      <button id="theme-toggle" class="quiet">☀ Light mode</button>
+      <button id="sign-out" class="quiet" hidden>Sign out</button>
+    </div>
+  </header>
+  <main>
+    <div id="status" role="status" aria-live="polite">Loading your reading plan…</div>
+    <section id="login" class="panel intro" hidden>
+      <h2>Welcome to the 2027 plan</h2>
+      <p>Read through the Bible in 365 days, with a daily reflection and a prompt for gratitude.</p>
+      <form id="email-form">
+        <label for="email">Email address</label>
+        <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+        <p class="note">Already reading the 2026 plan? Use the same email.</p>
+        <button class="primary" id="login-button">Send login link</button>
+      </form>
+      <button id="guest" class="quiet">Browse readings without signing in</button>
+    </section>
+    <section id="welcome" class="panel intro" hidden>
+      <div class="eyebrow">365 days of Scripture</div>
+      <h2>Welcome to the 2027 plan</h2>
+      <p>Choose the day you’d like to begin. This plan was designed to start on <strong>January 1, 2027</strong>.</p>
+      <p>Some thankful prompts follow the seasons. We’ve also timed specific readings for Easter and Advent.</p>
+      <p>If you start on another date, the readings stay in order. Those passages and prompts may fall outside their intended holidays or seasons.</p>
+      <form id="begin-form">
+        <label for="start-date">My start date</label>
+        <input id="start-date" type="date" required min="1900-01-01" max="9998-12-31" value="2027-01-01">
+        <p id="date-info" class="note"></p>
+        <button class="primary">Begin my plan <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+    <section id="reader" hidden>
+      <div id="guest-note" hidden>Sign in to choose a start date and save your progress. <button id="return-login" class="quiet">Sign in</button></div>
+      <div class="layout">
+        <div class="reading">
+          <nav id="day-navigation" aria-label="Reading day">
+            <button id="prev-day" aria-label="Previous day">‹ <span>Previous</span></button>
+            <div aria-live="polite"><h2 id="day-title"></h2><div id="day-date"></div></div>
+            <button id="next-day" aria-label="Next day"><span>Next</span> ›</button>
+          </nav>
+          <article class="panel">
+            <div id="main-reading"></div>
+            <section id="video" hidden>
+              <h3>Supplemental Video</h3>
+              <a id="video-link" target="_blank" rel="noopener noreferrer"></a>
+            </section>
+            <section><h3>Reflection</h3><p id="reflection"></p></section>
+            <section><h3>Thankful prompt</h3><p id="thankful"></p></section>
+          </article>
+          <div id="saved" role="status"></div>
+        </div>
+        <aside>
+          <section class="panel" id="overall-progress">
+            <div class="split"><h3>Overall progress</h3><strong id="percent"></strong></div>
+            <progress id="progress-bar" value="0" max="365" aria-label="Completed days"></progress>
+            <div id="progress-text"></div>
+            <details id="reward">
+              <summary>Completion image</summary>
+              <p class="note">Each completed day uncovers another piece.</p>
+              <canvas width="1440" height="960" id="pieces" role="img" aria-label="Completion image"></canvas>
+              <button id="enlarge" class="quiet" hidden>View larger</button>
+              <dialog id="large-view" aria-label="Completion image">
+                <form method="dialog"><button>Close</button></form>
+              </dialog>
+              <p id="image-status" role="status"></p>
+            </details>
+          </section>
+          <section id="calendar-jump" class="panel">
+            <div class="split">
+              <button id="back-month" aria-label="Previous month">‹</button>
+              <h3 id="month" aria-live="polite"></h3>
+              <button id="next-month" aria-label="Next month">›</button>
+            </div>
+            <div class="week" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+            <div id="dates" aria-label="Reading dates"></div>
+            <div class="legend">
+              <span><i class="complete">✓</i>Completed</span>
+              <span><i class="catchup"></i>Catch up</span>
+              <span><i class="today"></i>Today</span>
+              <span><i class="upcoming"></i>Upcoming</span>
+            </div>
+            <div id="seasons" hidden>
+              <span><i class="easter"></i>Easter reading</span>
+              <span><i class="advent"></i>Advent reading</span>
+              <small>These markers follow the readings, even when the holiday falls on another date.</small>
+            </div>
+            <div class="jump">
+              <label for="date-picker">Jump to date</label>
+              <input type="date" id="date-picker">
+              <button id="today" class="quiet">Today</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <footer>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=JOYful+Bible+Reading&amp;details=Time+for+today%E2%80%99s+reading.&amp;recur=RRULE:FREQ=DAILY" target="_blank" rel="noopener noreferrer">Add daily reminder to Google Calendar</a>
+      </footer>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
+  <script type="module" src="./main.mjs"></script>
+</body>
+</html>
