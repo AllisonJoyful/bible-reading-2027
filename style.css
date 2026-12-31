@@ -126,3 +126,26 @@ footer { text-align:center; margin-top:26px }
 #large-view { width:min(94vw,1100px,122vh); padding:12px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:16px; text-align:right }
 #large-view::backdrop { background:#0f172ad9 }
 #large-view canvas { margin:0 0 12px }
+
+/* One text field allows whole-code paste, leading zeroes and iOS AutoFill. */
+#login button { min-height:44px }
+#login input { font-size:1rem }
+#login #login-code { font:600 1.35rem/1.5 system-ui; letter-spacing:.16em; font-variant-numeric:tabular-nums; text-align:center }
+#destination { display:flex; flex-wrap:wrap; align-items:center; gap:0 12px }
+#sent-address { overflow-wrap:anywhere }
+#verify-step h2 { margin-bottom:6px }
+.home-tip { background:var(--soft); padding:14px 16px; border-radius:12px; margin-top:12px; font-size:.95rem }
+.home-tip p { margin:4px 0 0 }
+#code-form { border-top:none; padding:0; margin-top:16px }
+#login #code-hint { margin:6px 0 14px }
+#login #browser-hint { margin-bottom:2px }
+#login #have-code,#resend { display:block; margin:5px auto 0 }
+#login button:disabled { opacity:1; background:var(--soft); color:var(--muted) }
+#login #guest { margin:14px 0 0; width:100%; border-radius:0; border-top:1px solid var(--line); padding-top:14px; color:var(--muted) }
+#auth-message:not(:empty) { margin-top:10px; padding:10px 14px; border-radius:10px; color:var(--done-text); background:var(--done) }
+#auth-message.problem:not(:empty) { background:var(--past); color:var(--past-text) }
+@media(max-width:600px) {
+  #login { margin-top:6px }
+  #login h2 { margin-top:0; margin-bottom:10px }
+  #login .home-tip { margin-top:6px }
+}

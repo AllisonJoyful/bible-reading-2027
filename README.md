@@ -18,3 +18,15 @@ Before deployment, verify that the deployed directory URL, including the trailin
 ## Verification
 
 Run `node --test tests/*.test.mjs` with Node 20 or later. Tests cover date arithmetic, shifted seasons, Scripture references, counting, pagination, writes and reveal coverage. The coverage test uses coordinates only. Keep the completion file out of review builds and use substitute content for visual tests. Run integration checks of the actual reveal headlessly with screenshots, video and tracing disabled.
+
+## Email sign-in update
+
+Readers can paste the emailed code into the Home Screen app or follow the link in the requesting browser. The code field supports one-time-code AutoFill. A tab remembers only the pending address and request time for recovery after a reload. The sign-in code is never saved in browser storage by the app. The existing Supabase session key and PKCE callback stay in place.
+
+Before release, follow the [email preparation and iPhone checks](auth-email/README.md). To run the offline browser tests, use Node with Playwright and the locally downloaded Supabase JS bundle referenced in `index.html`. The test checks the bundle integrity, loads the production modules and intercepts every HTTP request. Set `CHROMIUM` to the browser executable if needed.
+
+```sh
+node tests/sign-in.browser.cjs ../pin.js chromium
+node tests/sign-in.browser.cjs ../pin.js webkit
+go run auth-email/verify.go
+```

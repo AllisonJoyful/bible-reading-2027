@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A JOYful Bible Reading Plan · 2027</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <link rel="icon" href="./book.svg" type="image/svg+xml">
 </head>
 <body class="dark">
@@ -21,14 +21,35 @@
   <main>
     <div id="status" role="status" aria-live="polite">Loading your reading plan…</div>
     <section id="login" class="panel intro" hidden>
-      <h2>Welcome to the 2027 plan</h2>
-      <p>Read through the Bible in 365 days, with a daily reflection and a prompt for gratitude.</p>
-      <form id="email-form">
-        <label for="email">Email address</label>
-        <input type="email" id="email" autocomplete="email" placeholder="you@example.com" required>
-        <p class="note">Already reading the 2026 plan? Use the same email.</p>
-        <button class="primary" id="login-button">Send login link</button>
-      </form>
+      <div id="request-step">
+        <h2>Welcome to the 2027 plan</h2>
+        <p>Read through the Bible in 365 days, with a daily reflection and a prompt for gratitude.</p>
+        <form id="email-form">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required>
+          <p class="note">Already reading the 2026 plan? Use the same email.</p>
+          <p>We’ll send a sign-in email. If you opened the app from your <strong>Home Screen</strong>, use the code in the email.</p>
+          <button class="primary" id="login-button">Send sign-in email</button>
+          <button class="quiet" id="have-code" type="submit">I already have a code</button>
+        </form>
+      </div>
+      <div id="verify-step" hidden>
+        <h2>Check your email</h2>
+        <div id="destination"><strong id="sent-address"></strong><button type="button" id="change-email" class="quiet">Change email</button></div>
+        <div class="home-tip" id="home-tip">
+          <strong>Using the Home Screen app?</strong>
+          <p>Copy the code from your email. Tap the app icon again, paste the code here and tap <strong>Sign in</strong>. Skip the email link.</p>
+        </div>
+        <form id="code-form">
+          <label for="login-code">Verification code</label>
+          <input id="login-code" name="code" type="text" dir="ltr" inputmode="numeric" autocomplete="one-time-code" enterkeyhint="go" autocapitalize="none" spellcheck="false" required aria-describedby="code-hint auth-message">
+          <p id="code-hint" class="note">Use the code from your most recent email.</p>
+          <button type="submit" class="primary" id="verify-button">Sign in</button>
+        </form>
+        <p id="browser-hint" class="note">In Safari or another browser? You can open the sign-in link in the same browser where you requested it, even if the email only has a link.</p>
+        <button class="quiet" id="resend" type="button">Resend email</button>
+      </div>
+      <div id="auth-message" role="status" aria-live="polite"></div>
       <button id="guest" class="quiet">Browse readings without signing in</button>
     </section>
     <section id="welcome" class="panel intro" hidden>
@@ -113,6 +134,6 @@
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
-  <script type="module" src="./main.mjs"></script>
+  <script type="module" src="./main.mjs?v=2"></script>
 </body>
 </html>

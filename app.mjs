@@ -1,3 +1,4 @@
+import { setupSignIn, clearPendingSignIn } from './sign-in.mjs';
 import {
   DAYS, START, today, dateFor, dayFor, season, dayStatus, preparePlan,
   progressByDay, completedDays, percentage
@@ -27,7 +28,7 @@ el('theme-toggle').onclick = () => {
   theme(dark);
 };
 
-export function startApp({store, signedIn, loginError, login, logout}) {
+export function startApp({store, signedIn, loginError, login, verify, logout}) {
   let plan, start, current, month, saved, complete, visibleDate;
   let version = 0, refreshing = false, lastVisit = Promise.resolve();
   const pending = new Set();
@@ -39,17 +40,6 @@ export function startApp({store, signedIn, loginError, login, logout}) {
     notice('');
   }
 
-  el('email-form').onsubmit = async event => {
-    event.preventDefault();
-    el('login-button').disabled = true;
-    try {
-      const {error} = await login(el('email').value.trim());
-      if (error) throw error;
-      notice('Check your email. Open the login link in this browser on this device.');
-    } catch {
-      notice('We couldn’t send the link. Check your address and try again in a moment.');
-    } finally { el('login-button').disabled = false; }
-  };
   el('sign-out').hidden = !signedIn;
   el('sign-out').onclick = async () => {
     try {
@@ -302,9 +292,10 @@ export function startApp({store, signedIn, loginError, login, logout}) {
   async function initialize() {
     if (!signedIn) {
       screen('login');
-      if (loginError) notice('Your link didn’t work. Request a new link and open it in this browser.');
+      setupSignIn({ login, verify, loginError });
       return;
     }
+    clearPendingSignIn();
     try {
       const settings = await store.settings();
       if (!settings) showWelcome();
